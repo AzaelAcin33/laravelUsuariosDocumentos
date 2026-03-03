@@ -7,6 +7,7 @@
 
     <!-- Lo que hago aqui es usar DataTables para el estilo css -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="{{ asset('css/iconos.css') }}">
 </head>
 <body>
     <h3>Documentos de {{ $user->nombre_usuario }}</h3>
@@ -20,7 +21,8 @@
             <tr>
                 <th>Tipo</th>
                 <th>Estado</th>
-                <th>Funciones</th>
+                <th>Editar</th>
+                <th>Eliminar</th>
             </tr>
         </thead>
         <tbody>
@@ -28,12 +30,14 @@
                 <tr>
                     <td>{{ $doc->tipo }}</td>
                     <td>{{ $doc->estado }}</td>
-                    <td>
-                        <a href="{{ route('documents.edit', [$user->id, $doc->id]) }}"><button>Editar Documento</button></a>
+                    <td class="acciones">
+                        <a href="{{ route('documents.edit', [$user->id, $doc->id]) }}" class="icono editar">✏</a>
+                    </td>
+                    <td class="acciones">
                         <form action="{{ route('documents.destroy', [$user->id, $doc->id]) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
-                            <button>Eliminar Documento</button>
+                            <button class="icono eliminar">🗑️</button>
                         </form>
                     </td>
                 </tr>

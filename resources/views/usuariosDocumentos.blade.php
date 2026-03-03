@@ -7,6 +7,7 @@
 
     <!-- Lo que hago aqui es usar DataTables para el estilo css -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="{{ asset('css/iconos.css') }}">
 </head>
 <body>
 
@@ -18,7 +19,9 @@
             <tr>
                 <th>Persona</th>
                 <th>Nombre de Usuario</th>
-                <th>Funciones</th>
+                <th>Ver Documentos</th>
+                <th>Editar</th>
+                <th>Eliminar</th>
             </tr>
         </thead>
         <tbody>
@@ -26,13 +29,17 @@
                 <tr>
                     <td>{{ $user->nombre }} {{ $user->apellidos }}</td>
                     <td>{{ $user->nombre_usuario }}</td>
-                    <td>
-                        <a href="{{ route('documents.index', ['user' => $user->id]) }}"><button>Ver Documentos</button></a>
-                        <a href="{{ route('users.edit', ['user' => $user->id]) }}"><button>Editar Usuario</button></a>
+                    <td class="acciones">
+                        <a href="{{ route('documents.index', ['user' => $user->id]) }}" class="icono ver">👁</a>
+                    </td>
+                    <td class="acciones">
+                        <a href="{{ route('users.edit', ['user' => $user->id]) }}" class="icono editar">✏</a>
+                    </td>
+                    <td class="acciones">
                         <form action="{{ route('users.destroy', ['user' => $user->id]) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
-                            <button>Eliminar Usuario</button>
+                            <button class="icono eliminar">🗑️</button>
                         </form>
                     </td>
                 </tr>
